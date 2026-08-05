@@ -228,7 +228,18 @@
                 </header>
 
                 <div class="panel usage-panel">
-                    <h3 class="usage-subtitle">// Użycie komponentu Web Component</h3>
+                    <h3 class="usage-subtitle">// CDN (inne strony)</h3>
+                    <p class="usage-text">Bez instalacji — jak Simple Icons / jsDelivr. Sam plik SVG:</p>
+                    <pre class="code-block"><code>&lt;img src="https://cdn.jsdelivr.net/gh/s-pro-v/icon-data@master/icons/react.svg" width="32" height="32" alt="React"&gt;</code></pre>
+
+                    <p class="usage-text" style="margin-top: 1.25rem;">Albo drop-in skrypt + kolor (maska CSS):</p>
+                    <pre class="code-block"><code>&lt;script src="https://cdn.jsdelivr.net/gh/s-pro-v/icon-data@master/cdn.js"&gt;&lt;/script&gt;
+&lt;i-icon name="react" color="#61DAFB" size="32"&gt;&lt;/i-icon&gt;
+&lt;i-icon name="github" color="#ffffff" size="24" label="GitHub"&gt;&lt;/i-icon&gt;</code></pre>
+
+                    <p class="usage-text" style="margin-top: 1.25rem;">URL wzorzec: <code>…/icons/{slug}.svg</code> — slug z przeglądarki (np. <code>nodedotjs</code>, <code>css</code>).</p>
+
+                    <h3 class="usage-subtitle" style="margin-top: 2rem;">// Lokalnie (ten projekt)</h3>
                     <p class="usage-text">Dodaj element <code>&lt;icon-badge&gt;</code> w dowolnym miejscu pliku HTML:
                     </p>
 
@@ -239,6 +250,9 @@
                     <div class="btn-group start" style="margin-top: 1.5rem;">
                         <button class="btn btn-primary" id="copy-sample-code-btn">
                             <i class="fa-solid fa-copy"></i> Skopiuj przykładowy kod
+                        </button>
+                        <button class="btn btn-outline" id="copy-cdn-code-btn" type="button">
+                            <i class="fa-solid fa-cloud"></i> Skopiuj kod CDN
                         </button>
                     </div>
                 </div>

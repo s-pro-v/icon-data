@@ -618,6 +618,14 @@ function initActionButtons() {
       "success",
     );
   });
+
+  const copyCdnBtn = document.getElementById("copy-cdn-code-btn");
+  copyCdnBtn?.addEventListener("click", () => {
+    const hex = extractHexColors(window.CURRENT_ICON_COLOR || "")[0] || "#f36c00";
+    const sample = `<script src="https://cdn.jsdelivr.net/gh/s-pro-v/icon-data@master/cdn.js"><\/script>\n<i-icon name="react" color="${hex}" size="32"></i-icon>\n<i-icon name="github" color="${hex}" size="24" label="GitHub"></i-icon>`;
+    navigator.clipboard.writeText(sample);
+    HudUI.toast.show("Skopiowano kod CDN (jsDelivr + i-icon)!", "success");
+  });
 }
 
 function initNavAndFooter() {
