@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICONS // HUD UI</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Jeden plik CSS — Cały framework HUD UI + system ikon -->
+    <link rel="stylesheet" href="css/ui-framework.css">
+</head>
+
+<body>
+    <!-- Kontener na powiadomienia Toast -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <!-- Nagłówek HUD UI -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#" class="logo">
+                <span class="logo-bracket">&lt;</span>ICONS<span class="logo-bracket">/&gt;</span>
+            </a>
+
+            <button class="nav-toggle btn btn-icon" type="button" aria-label="Menu" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <nav class="site-nav" aria-label="Główna nawigacja">
+                <a href="#search-section" class="nav-link active">Przeglądarka</a>
+                <a href="#usage" class="nav-link">Instrukcja</a>
+                <a href="#stats" class="nav-link">Statystyki</a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="btn btn-icon" type="button" id="open-settings" aria-label="Ustawienia">
+                    <i class="fa-solid fa-gear"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Sekcja Hero -->
+        <section id="hero" class="hero">
+            <div class="container">
+                <p class="hero-label">// icons database v16.0 — 100% offline</p>
+                <h1 class="hero-title">Baza Wektorów <span class="text-highlight">SVG</span></h1>
+                <p class="hero-desc">System podglądu i wyszukiwania ponad 3450 ikon zintegrowany z frameworkiem HUD UI.
+                </p>
+                <div class="hero-actions btn-group start">
+                    <a href="#search-section" class="btn btn-primary">
+                        <i class="fa-solid fa-magnifying-glass"></i> Szukaj ikon
+                    </a>
+                    <button class="btn btn-outline" type="button" id="random-icon-btn">
+                        <i class="fa-solid fa-dice"></i> Losowa ikona
+                    </button>
+                    <button class="btn btn-outline" type="button" id="demo-modal-btn">
+                        <i class="fa-solid fa-circle-info"></i> Info o systemie
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sekcja Przeglądarki Ikon z Filtrami HUD UI -->
+        <section id="search-section" class="section">
+            <div class="container">
+                <header class="section-header">
+                    <span class="section-tag">01</span>
+                    <h2 class="section-title">Katalog Ikon</h2>
+                </header>
+
+                <div class="panel search-hud-panel">
+                    <div class="component-row">
+                        <!-- Wyszukiwarka tekstowa -->
+                        <div class="component-col flex-2">
+                            <label class="form-field">
+                                <span>Szukaj ikony (slug / nazwa):</span>
+                                <input class="hud-input" type="text" id="icon-search-input"
+                                    placeholder="np. react, python, github, docker, spotify..." />
+                            </label>
+                        </div>
+
+                        <!-- Filtrowanie Kategorii -->
+                        <div class="component-col flex-1">
+                            <label class="form-field">
+                                <span>Kategoria / Szybkie filtry:</span>
+                                <div class="ja-select-wrap" id="category-select-wrap">
+                                    <input type="hidden" id="category-value" name="category" value="all">
+                                    <button class="ja-select-btn" type="button">
+                                        Wszystkie ikony
+                                        <i class="fa-solid fa-chevron-down ja-select-arrow"></i>
+                                    </button>
+                                    <div class="ja-select-list">
+                                        <div class="ja-select-item ja-selected" data-value="all"><span
+                                                class="ja-select-prefix">&gt;</span> Wszystkie ikony (3450+)</div>
+                                        <div class="ja-select-item" data-value="react"><span
+                                                class="ja-select-prefix">&gt;</span> React / Web</div>
+                                        <div class="ja-select-item" data-value="python"><span
+                                                class="ja-select-prefix">&gt;</span> Python / Backend</div>
+                                        <div class="ja-select-item" data-value="docker"><span
+                                                class="ja-select-prefix">&gt;</span> Docker / DevOps</div>
+                                        <div class="ja-select-item" data-value="linux"><span
+                                                class="ja-select-prefix">&gt;</span> Linux / Systemy</div>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="color-picker-bar">
+                        <div class="color-controls-row">
+                            <div class="color-picker-group">
+                                <span class="color-picker-label"><i class="fa-solid fa-palette"></i> Malowanie:</span>
+                                <div class="color-mode-tabs" id="color-mode-tabs">
+                                    <button class="color-mode-btn" data-mode="1">1 Kolor</button>
+                                    <button class="color-mode-btn" data-mode="2">2 Kolory</button>
+                                    <button class="color-mode-btn active" data-mode="3">3 Kolory</button>
+                                </div>
+                            </div>
+                            <button class="btn btn-outline btn-sm" id="reset-color-btn" type="button"><i
+                                    class="fa-solid fa-rotate-left"></i> Reset (Biały)</button>
+                        </div>
+
+                        <div class="color-controls-row">
+                            <div class="color-picker-group">
+                                <span class="color-picker-label">Gotowe presety:</span>
+                                <div class="color-swatches" id="color-swatches-container">
+                                    <!-- 3-kolorowe gradienty z tokenami design systemu -->
+                                    <button class="color-swatch active"
+                                        style="background: linear-gradient(135deg, #ff6600, #ff0000, #ffcc00);"
+                                        data-colors="#ff6600,#ff0000,#ffcc00"
+                                        title="Fire Blaze (Orange, Red, Yellow - 3 kolory)"></button>
+                                    <button class="color-swatch" style="background: var(--oi-token-gradient-cyberpunk);"
+                                        data-colors="var(--oi-token-cyan),var(--oi-token-pink),var(--oi-token-gold)"
+                                        title="Cyberpunk Neon (3 kolory)"></button>
+                                    <button class="color-swatch" style="background: var(--oi-token-gradient-sunset);"
+                                        data-colors="var(--oi-token-pink),var(--oi-token-orange),var(--oi-token-gold)"
+                                        title="Sunset Flare (3 kolory)"></button>
+                                    <button class="color-swatch" style="background: var(--oi-token-gradient-cosmos);"
+                                        data-colors="var(--oi-token-purple),var(--oi-token-blue),var(--oi-token-cyan)"
+                                        title="Deep Cosmos (3 kolory)"></button>
+
+                                    <!-- 2-kolorowe gradienty z tokenami design systemu -->
+                                    <button class="color-swatch" style="background: var(--oi-token-gradient-matrix);"
+                                        data-colors="var(--oi-token-lime),var(--oi-token-cyan)"
+                                        title="Matrix Lime (2 kolory)"></button>
+                                    <button class="color-swatch" style="background: var(--oi-token-gradient-diamond);"
+                                        data-colors="var(--oi-token-cyan),var(--oi-token-white)"
+                                        title="Diamond Ice (2 kolory)"></button>
+                                    <button class="color-swatch" style="background: var(--oi-token-gradient-magma);"
+                                        data-colors="var(--oi-token-red),var(--oi-token-gold)"
+                                        title="Magma Red (2 kolory)"></button>
+                                    <button class="color-swatch" style="background: var(--oi-token-gradient-gold);"
+                                        data-colors="var(--oi-token-gold),var(--oi-token-orange)"
+                                        title="Gold Luxury (2 kolory)"></button>
+
+                                    <!-- 1-kolorowe tokeny -->
+                                    <button class="color-swatch" style="background: var(--oi-token-white);"
+                                        data-colors="var(--oi-token-white)" title="Biały (1 kolor)"></button>
+                                    <button class="color-swatch" style="background: var(--oi-token-orange);"
+                                        data-colors="var(--oi-token-orange)" title="HUD Orange (1 kolor)"></button>
+                                </div>
+                            </div>
+
+                            <div class="color-picker-group">
+                                <span class="color-picker-label">Własne kolory:</span>
+                                <div class="custom-color-pickers-wrap">
+                                    <input type="color" class="custom-color-picker" id="custom-color-1" value="#ff6600"
+                                        title="Kolor 1 (Pomarańczowy)">
+                                    <input type="color" class="custom-color-picker" id="custom-color-2" value="#ff0000"
+                                        title="Kolor 2 (Czerwony)">
+                                    <input type="color" class="custom-color-picker" id="custom-color-3" value="#ffcc00"
+                                        title="Kolor 3 (Żółty)">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Przewijana siatka ikon HUD UI -->
+                    <div class="icons-grid" id="icons-container">
+                        <!-- Ikony generowane dynamicznie -->
+                    </div>
+
+                    <!-- Nawigacja Stron (Paginacja po 120 ikon) -->
+                    <div class="pagination-hud-bar" id="pagination-wrap">
+                        <button class="btn btn-outline btn-sm" id="prev-page-btn" type="button">
+                            <i class="fa-solid fa-chevron-left"></i> Poprzednia
+                        </button>
+
+                        <div class="pagination-info">
+                            <span>Strona</span>
+                            <div class="ja-select-wrap page-ja-select-wrap" id="page-select-wrap"
+                                style="width: auto; min-width: 150px; margin-top: 0;">
+                                <input type="hidden" id="page-select-value" value="1">
+                                <button class="ja-select-btn" id="page-select-btn" type="button">
+                                    1
+                                    <i class="fa-solid fa-chevron-down ja-select-arrow"></i>
+                                </button>
+                                <div class="ja-select-list" id="page-select-list"
+                                    style="max-height: 200px; overflow-y: auto;">
+                                    <!-- opcje generowane dynamicznie -->
+                                </div>
+                            </div>
+                            <span>z <strong id="total-pages-display">1</strong></span>
+                        </div>
+
+                        <button class="btn btn-outline btn-sm" id="next-page-btn" type="button">
+                            Następna <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="search-status-bar">
+                        <span>Liczba wyświetlanych ikon: <strong id="icons-count-display">0</strong></span>
+                        <span class="status-badge"><span class="status-dot"></span> Baza gotowa</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sekcja Instrukcji Użycia -->
+        <section id="usage" class="section">
+            <div class="container">
+                <header class="section-header">
+                    <span class="section-tag">02</span>
+                    <h2 class="section-title">Instrukcja Użycia</h2>
+                </header>
+
+                <div class="panel usage-panel">
+                    <h3 class="usage-subtitle">// Użycie komponentu Web Component</h3>
+                    <p class="usage-text">Dodaj element <code>&lt;icon-badge&gt;</code> w dowolnym miejscu pliku HTML:
+                    </p>
+
+                    <pre class="code-block"><code>&lt;icon-badge slug="html5" label="HTML5"&gt;&lt;/icon-badge&gt;
+&lt;icon-badge slug="react" label="React"&gt;&lt;/icon-badge&gt;
+&lt;icon-badge slug="python" label="Python"&gt;&lt;/icon-badge&gt;</code></pre>
+
+                    <div class="btn-group start" style="margin-top: 1.5rem;">
+                        <button class="btn btn-primary" id="copy-sample-code-btn">
+                            <i class="fa-solid fa-copy"></i> Skopiuj przykładowy kod
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sekcja Statystyk -->
+        <section id="stats" class="section">
+            <div class="container">
+                <header class="section-header">
+                    <span class="section-tag">03</span>
+                    <h2 class="section-title">Statystyki Systemowe</h2>
+                </header>
+
+                <div class="stats-grid">
+                    <div class="panel stat-card">
+                        <span class="stat-value">3,450+</span>
+                        <span class="stat-label">Wektorów SVG</span>
+                    </div>
+                    <div class="panel stat-card">
+                        <span class="stat-value">100%</span>
+                        <span class="stat-label">Działanie Offline</span>
+                    </div>
+                    <div class="panel stat-card">
+                        <span class="stat-value">0 ms</span>
+                        <span class="stat-label">Opóźnienia CDN</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Stopka w stylu HUD UI -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>&copy; <span id="year"></span> ICONS // HUD UI SYSTEM. Wszystkie prawa zastrzeżone.</p>
+            <div class="footer-links">
+                <a href="#hero">Góra</a>
+                <a href="#search-section">Katalog</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Panel Ustawień Sidebar (HUD UI) -->
+    <div class="settings-sidebar-overlay" id="settings-overlay"></div>
+    <aside class="settings-sidebar" id="settings-sidebar" aria-label="Ustawienia">
+        <div class="settings-sidebar-header">
+            <span class="settings-sidebar-title">Ustawienia HUD UI</span>
+            <button class="close-settings" type="button" id="close-settings" aria-label="Zamknij">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="settings-sidebar-body">
+            <div class="settings-tabs">
+                <button class="settings-tab active" type="button" data-tab="display">
+                    <i class="fa-solid fa-display"></i> Wygląd
+                </button>
+            </div>
+            <div class="settings-tab-content active" data-content="display">
+                <div class="setting-item">
+                    <label class="setting-label" for="theme-dark">
+                        <i class="fa-solid fa-moon"></i> Ciemny motyw HUD
+                        <input type="checkbox" id="theme-dark" checked>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Skrypty JS -->
+    <script src="lib/hud-ui.js"></script>
+    <script src="icons-data.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
